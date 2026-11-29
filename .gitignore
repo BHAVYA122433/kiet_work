@@ -5,6 +5,7 @@
 # Document & media files
 *.pdf
 *.docx
+*.xlsx
 *.jpeg
 *.jpg
 *.png

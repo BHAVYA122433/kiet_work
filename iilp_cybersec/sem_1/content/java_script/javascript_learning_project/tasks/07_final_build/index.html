@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the page responsive on mobile/tablet screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile - JavaScript Demo</title>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Student Profile</h1>
+        <p>HTML + CSS + JavaScript Learning Project</p>
+    </header>
+
+    <main class="container">
+        <!-- =========================================================
+             SECTION 1: STUDENT INFORMATION
+             JavaScript will read the values entered in this form.
+             ========================================================= -->
+        <section class="card">
+            <h2>1. Student Information</h2>
+
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentName">Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="studentCourse">Course</label>
+                    <select id="studentCourse">
+                        <option value="">Select a course</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="MCA">MCA</option>
+                        <option value="M.Tech">M.Tech</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentAge">Age</label>
+                    <input
+                        type="number"
+                        id="studentAge"
+                        min="1"
+                        max="100"
+                        placeholder="Enter age"
+                    >
+                </div>
+
+                <button type="submit">Create Profile</button>
+            </form>
+
+            <!-- JavaScript writes the result here -->
+            <div id="profileMessage" class="message" aria-live="polite"></div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: COUNTER
+             Demonstrates variables, numbers, functions and events.
+             ========================================================= -->
+        <section class="card">
+            <h2>2. Counter</h2>
+            <p>Current value: <strong id="counterValue">0</strong></p>
+
+            <div class="button-row">
+                <button id="decreaseBtn" class="secondary">- Decrease</button>
+                <button id="resetBtn" class="secondary">Reset</button>
+                <button id="increaseBtn">+ Increase</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: TASK LIST
+             Demonstrates arrays, objects, DOM creation, loops,
+             event listeners and localStorage.
+             ========================================================= -->
+        <section class="card">
+            <h2>3. Task List</h2>
+
+            <div class="task-input-row">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter a task"
+                >
+                <button id="addTaskBtn">Add Task</button>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <p class="small-text">
+                Completed tasks are shown with a line through them.
+                Tasks are saved in the browser using localStorage.
+            </p>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: THEME TOGGLE
+             Demonstrates classList and click events.
+             ========================================================= -->
+        <section class="card">
+            <h2>4. Theme Toggle</h2>
+            <p>Click the button to switch between light and dark mode.</p>
+            <button id="themeBtn">Switch Theme</button>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: LIVE CLOCK
+             Demonstrates Date, functions and setInterval().
+             ========================================================= -->
+        <section class="card">
+            <h2>5. Live Clock</h2>
+            <p id="clock" class="clock">00:00:00</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Learning JavaScript step by step</p>
+    </footer>
+
+    <!-- JavaScript is loaded at the end so the HTML elements already exist. -->
+    <script src="script.js"></script>
+</body>
+</html>

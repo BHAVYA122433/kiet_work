@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; background: #f4f7fb; }
+.container { width: min(700px, 92%); margin: 40px auto; }
+.card { background: white; padding: 25px; border-radius: 12px; }
+.input-row { display: flex; gap: 8px; }
+input { flex: 1; padding: 10px; }
+button { padding: 10px 14px; }
+li { margin: 10px 0; padding: 10px; border: 1px solid #ddd; display: flex; justify-content: space-between; }
+.completed { text-decoration: line-through; opacity: 0.55; }
+.delete { background: #dc2626; color: white; }

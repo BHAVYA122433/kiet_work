@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - Task 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Student Profile</h1>
+
+            <form id="studentForm">
+                <label for="studentName">Name</label>
+                <input id="studentName" type="text" placeholder="Enter your name">
+
+                <label for="studentCourse">Course</label>
+                <select id="studentCourse">
+                    <option value="">Select a course</option>
+                    <option>BCA</option>
+                    <option>B.Tech</option>
+                    <option>MCA</option>
+                    <option>M.Tech</option>
+                </select>
+
+                <label for="studentAge">Age</label>
+                <input id="studentAge" type="number" placeholder="Enter age">
+
+                <button type="submit">Create Profile</button>
+            </form>
+
+            <div id="profileMessage"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #f4f7fb; }
+.container { width: min(700px, 92%); margin: 40px auto; }
+.card { background: white; padding: 25px; border-radius: 12px; }
+label { display: block; margin-top: 12px; }
+input, select { width: 100%; padding: 10px; margin-top: 5px; }
+button { margin-top: 16px; padding: 10px 15px; }
+#profileMessage { margin-top: 18px; padding: 12px; background: #eff6ff; }

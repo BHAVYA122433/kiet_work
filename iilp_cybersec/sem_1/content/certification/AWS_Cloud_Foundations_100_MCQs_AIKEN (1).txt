@@ -1,0 +1,699 @@
+What does an Amazon EC2 instance represent?
+A. A DNS record
+B. An S3 storage bucket
+C. A virtual server running in AWS
+D. A physical router in a VPC
+ANSWER: C
+
+Which EC2 resource specifies the combination of vCPUs and memory available to a virtual server?
+A. Security group
+B. AMI name
+C. Instance type
+D. Key pair
+ANSWER: C
+
+Which part of an EC2 instance type name indicates its instance family in t3.micro?
+A. The period
+B. The number 3
+C. The letter t
+D. The word micro
+ANSWER: C
+
+What does the vCPU specification of an EC2 instance describe?
+A. Available public IP addresses
+B. Number of EBS volumes
+C. Virtual processing capacity
+D. Number of AWS accounts
+ANSWER: C
+
+Which AWS infrastructure component is an isolated location within an AWS Region?
+A. Availability Zone
+B. Route table
+C. IAM policy
+D. S3 object
+ANSWER: A
+
+When launching an EC2 instance, why must a Region be selected?
+A. To select the administrator password
+B. To choose the geographical area where resources are created
+C. To set the website's domain name
+D. To choose an IAM username
+ANSWER: B
+
+What is the primary purpose of EC2 instance metadata?
+A. Replace security group rules
+B. Provide information about the running instance
+C. Store backup copies of all S3 objects
+D. Create new AWS Regions
+ANSWER: B
+
+Which instance state indicates that the operating system is expected to be available for use?
+A. Stopping
+B. Running
+C. Pending
+D. Terminated
+ANSWER: B
+
+Which EC2 status check assesses issues with the underlying AWS infrastructure?
+A. IAM password check
+B. System status check
+C. S3 access check
+D. Instance status check
+ANSWER: B
+
+Which EC2 status check can detect problems affecting the instance operating system or its network configuration?
+A. Region status check
+B. Instance status check
+C. S3 replication check
+D. Billing status check
+ANSWER: B
+
+What is the purpose of assigning a Name tag to an EC2 instance?
+A. Enable HTTPS encryption
+B. Assign an Elastic IP
+C. Make the instance easier to identify
+D. Automatically install a web server
+ANSWER: C
+
+Which AWS console page lists the EC2 instances in the currently selected Region?
+A. S3 Buckets
+B. IAM Users
+C. Route 53 Hosted Zones
+D. EC2 Instances
+ANSWER: D
+
+What is the main purpose of an Amazon Machine Image (AMI)?
+A. Allocate public IP addresses
+B. Store DNS records
+C. Provide a template used to launch EC2 instances
+D. Control incoming traffic
+ANSWER: C
+
+Which component is commonly included in an AMI?
+A. An operating system image
+B. A live security group connection
+C. An AWS billing report
+D. An Elastic IP allocation
+ANSWER: A
+
+A student wants to launch a new Linux EC2 instance. Which launch setting determines the initial operating system?
+A. Security group
+B. Subnet route table
+C. Elastic IP
+D. AMI
+ANSWER: D
+
+What is a practical reason to create a custom AMI from a configured instance?
+A. Reuse its installed software and configuration when launching other instances
+B. Automatically increase the VPC CIDR range
+C. Make an S3 bucket public
+D. Change every user's IAM password
+ANSWER: A
+
+What happens when an EC2 instance is terminated?
+A. The instance cannot be restarted
+B. Its private IP becomes an Elastic IP
+C. It is automatically copied to another Region
+D. It moves to the stopped state for later use
+ANSWER: A
+
+What is the difference between stopping and terminating an EBS-backed EC2 instance?
+A. Both operations permanently delete the instance
+B. Stopping deletes the AMI; terminating preserves the running server
+C. A stopped instance can normally be started again; a terminated one cannot
+D. Termination only disconnects SSH
+ANSWER: C
+
+Which action is suitable when an EBS-backed instance is not needed overnight but must be used again tomorrow?
+A. Stop the instance
+B. Terminate the instance
+C. Delete its AMI
+D. Delete its VPC
+ANSWER: A
+
+What normally happens to data on an attached EBS root volume when an EC2 instance is stopped?
+A. It moves to S3 automatically
+B. It is always erased
+C. It is preserved
+D. It is converted to instance-store storage
+ANSWER: C
+
+Why should an administrator review the root volume's Delete on termination setting?
+A. It selects the VPC
+B. It sets the CPU count
+C. It controls whether SSH is enabled
+D. It controls whether the volume is deleted when the instance is terminated
+ANSWER: D
+
+Which EC2 action initiates an operating-system-level reboot without intentionally terminating the instance?
+A. Reboot instance
+B. Create snapshot
+C. Release Elastic IP
+D. Terminate instance
+ANSWER: A
+
+Which item can be selected when launching an instance to determine its base software environment?
+A. CloudWatch alarm name
+B. AMI ID
+C. S3 object key
+D. Bucket ACL
+ANSWER: B
+
+Why is an AMI useful for a classroom with multiple identical EC2 lab machines?
+A. It helps launch machines from a consistent starting image
+B. It removes the need for a subnet
+C. It automatically registers a domain name
+D. It grants every student root account access
+ANSWER: A
+
+Which launch setting controls the number of EC2 instances created in one launch request?
+A. Security group description
+B. Number of instances
+C. Root volume size
+D. Key pair name
+ANSWER: B
+
+What is the purpose of an EC2 key pair when connecting to a Linux instance over SSH?
+A. Create a load balancer
+B. Encrypt all S3 buckets
+C. Allocate a subnet
+D. Authenticate the user using public-key cryptography
+ANSWER: D
+
+Which key pair component should be kept private by the person connecting to an EC2 instance?
+A. Instance ID
+B. Private key
+C. AMI ID
+D. Public key
+ANSWER: B
+
+Which protocol is commonly used for secure command-line access to a Linux EC2 instance?
+A. HTTP
+B. SSH
+C. FTP
+D. SMTP
+ANSWER: B
+
+Which default TCP port is associated with SSH?
+A. 22
+B. 443
+C. 3389
+D. 80
+ANSWER: A
+
+Which default TCP port is commonly used by Remote Desktop Protocol (RDP) for Windows EC2 instances?
+A. 25
+B. 3389
+C. 22
+D. 53
+ANSWER: B
+
+Which launch-time feature allows a script to run automatically during an instance's initial boot?
+A. Network ACL
+B. User data
+C. Elastic IP
+D. Bucket versioning
+ANSWER: B
+
+Which command is typically used on a Linux client to connect to an EC2 Linux server using an SSH private key?
+A. ssh -i key.pem username@host
+B. curl -i key.pem username@host
+C. mkdir -i key.pem username@host
+D. ping -i key.pem username@host
+ANSWER: A
+
+A student cannot connect to a new Linux instance over SSH. Which setting should be checked first for inbound TCP port 22 access?
+A. AMI description tag
+B. AWS Budgets alert
+C. S3 lifecycle rule
+D. Security group inbound rules
+ANSWER: D
+
+What is an EC2 instance ID used for?
+A. Selecting an S3 storage class
+B. Specifying a web browser version
+C. Uniquely identifying an instance within AWS
+D. Serving as its Linux password
+ANSWER: C
+
+Which console action can show the public IPv4 address of a running EC2 instance?
+A. Open the instance details
+B. Open the S3 object versions
+C. Open the IAM credential report
+D. Open the AWS pricing calculator
+ANSWER: A
+
+Why should a student verify the instance state before trying to connect?
+A. A stopped or terminated instance cannot accept a normal remote connection
+B. Only pending instances allow SSH
+C. Instance state determines the S3 bucket name
+D. Instance state controls the IAM password
+ANSWER: A
+
+What is the purpose of a subnet in an Amazon VPC?
+A. Assign IAM permissions
+B. Store AMI files
+C. Replace EBS volumes
+D. Divide the VPC IP address range into smaller networks
+ANSWER: D
+
+An EC2 instance needs a private address for communication within its VPC. Which address is used?
+A. Elastic IP only
+B. Private IP address
+C. Public DNS only
+D. S3 object URL
+ANSWER: B
+
+What is required in addition to a public IPv4 address and permissive security rules for an EC2 instance to reach the internet through an internet gateway?
+A. An S3 bucket policy
+B. A second AMI
+C. An EBS snapshot
+D. A route to the internet gateway
+ANSWER: D
+
+Which VPC component controls where subnet network traffic is directed?
+A. AMI
+B. Key pair
+C. IAM user group
+D. Route table
+ANSWER: D
+
+What is the primary purpose of an EBS volume attached to EC2?
+A. Filter incoming web requests
+B. Provide block storage for the instance
+C. Assign DNS names to websites
+D. Manage IAM user passwords
+ANSWER: B
+
+Which type of EC2 storage is typically ephemeral and is lost when the underlying instance is stopped or terminated?
+A. Amazon S3
+B. Instance store
+C. Amazon EBS
+D. Amazon EFS
+ANSWER: B
+
+What is an EBS snapshot?
+A. A point-in-time backup of an EBS volume
+B. An IAM login session
+C. A public IPv4 address
+D. A VPC route table
+ANSWER: A
+
+Which action allows a new EBS volume to be made from an existing snapshot?
+A. Create volume from snapshot
+B. Create an IAM group
+C. Allocate an Elastic IP
+D. Enable S3 website hosting
+ANSWER: A
+
+In which scope must an EBS volume and an EC2 instance normally reside for the volume to be attached?
+A. Different AWS Regions
+B. Different AWS accounts
+C. The same Availability Zone
+D. Different continents
+ANSWER: C
+
+What is the main purpose of formatting and mounting a new Linux EBS data volume?
+A. Give the instance a public IP
+B. Open TCP port 443
+C. Create an AMI automatically
+D. Make its filesystem accessible at a directory
+ANSWER: D
+
+Which EC2 networking component represents a virtual network interface attached to an instance?
+A. S3 access point
+B. Elastic Network Interface (ENI)
+C. IAM role policy
+D. EBS snapshot
+ANSWER: B
+
+Why is a private subnet commonly used for a backend EC2 server?
+A. To automatically terminate the instance
+B. To force the instance to use S3 instead of EBS
+C. To avoid direct inbound access from the public internet
+D. To make all ports publicly reachable
+ANSWER: C
+
+At what level are EC2 security groups associated with network traffic?
+A. AWS Regions only
+B. Network interfaces
+C. IAM password policies
+D. S3 objects
+ANSWER: B
+
+Are EC2 security groups stateful or stateless?
+A. Physical firewalls only
+B. Read-only
+C. Stateless
+D. Stateful
+ANSWER: D
+
+What happens to response traffic for a connection allowed by a security group?
+A. It is blocked unless S3 is enabled
+B. It must always match a separate inbound rule
+C. Response traffic is automatically allowed by stateful tracking
+D. It is sent to a different Region
+ANSWER: C
+
+What type of rules can be added to a security group?
+A. Explicit deny rules only
+B. Billing rules only
+C. Both allow and explicit deny rules
+D. Allow rules
+ANSWER: D
+
+Which inbound rule is appropriate for making an HTTP website publicly accessible?
+A. TCP 3389 from 0.0.0.0/0
+B. TCP 80 from 0.0.0.0/0
+C. TCP 22 from 0.0.0.0/0
+D. UDP 53 from a private address only
+ANSWER: B
+
+Which source is usually safest for an SSH inbound rule used by one administrator?
+A. The administrator's known public IP address /32
+B. Every IP address in the world
+C. All IPv6 addresses by default
+D. 0.0.0.0/0
+ANSWER: A
+
+What does 0.0.0.0/0 mean when used as an IPv4 source in a security group rule?
+A. Only AWS-owned addresses
+B. Only the instance's private IP
+C. Only one IPv4 address
+D. All IPv4 addresses
+ANSWER: D
+
+What is the purpose of an Elastic IP address?
+A. Encrypt a private key
+B. Increase EBS volume capacity
+C. Create a new Availability Zone
+D. Provide a static public IPv4 address that can be associated with a resource
+ANSWER: D
+
+Why might a student associate an Elastic IP with an EC2 web server?
+A. To keep a stable public IPv4 address across instance stop/start cycles
+B. To make the root volume read-only
+C. To change the server's operating system
+D. To increase the number of vCPUs
+ANSWER: A
+
+What should be done with an Elastic IP allocation that is no longer needed?
+A. Move it to an S3 bucket
+B. Release it
+C. Convert it into an AMI
+D. Create a snapshot of it
+ANSWER: B
+
+Can a security group rule use another security group as its source?
+A. Yes, but only for S3 buckets
+B. No, only IP addresses are permitted
+C. No, only IAM usernames are permitted
+D. Yes, where supported within the relevant network relationships
+ANSWER: D
+
+Which port is normally opened to permit HTTPS traffic to an EC2 web server?
+A. TCP 21
+B. TCP 22
+C. TCP 3389
+D. TCP 443
+ANSWER: D
+
+Which software can serve a simple HTTP website from a Linux EC2 instance?
+A. IAM Access Analyzer
+B. EBS snapshot
+C. AWS CLI alone
+D. Apache HTTP Server
+ANSWER: D
+
+What does a web server do when it receives a valid HTTP request for a page?
+A. Creates a new VPC
+B. Changes the EC2 instance type
+C. Returns an HTTP response containing the requested content
+D. Rotates an IAM key
+ANSWER: C
+
+Which address can be entered in a browser to test a publicly reachable EC2 HTTP server?
+A. The instance's public IPv4 address
+B. Its AMI ID alone
+C. Its instance ID alone
+D. Its private key filename
+ANSWER: A
+
+A website works locally on the instance but not from the internet. What should be checked first?
+A. The web server listener, security group, and network route
+B. The AWS billing currency
+C. The IAM password length
+D. The S3 storage class
+ANSWER: A
+
+Which Linux command can help check whether an Apache service is running on a systemd-based instance?
+A. systemctl status httpd
+B. mkdir website-bucket
+C. aws s3 ls
+D. chmod +x key.pem
+ANSWER: A
+
+Which directory is a common default document root for Apache on Amazon Linux?
+A. /var/www/html
+B. /etc/ssh/keys
+C. /var/log/cloudtrail
+D. /home/ec2-user/.aws
+ANSWER: A
+
+What is the role of an index.html file in a basic website?
+A. Provide a default HTML page when the directory is requested
+B. Store an SSH private key
+C. Configure a subnet CIDR
+D. Allocate an Elastic IP
+ANSWER: A
+
+Which protocol protects browser-to-web-server traffic using TLS?
+A. ICMP
+B. HTTP without TLS
+C. HTTPS
+D. FTP
+ANSWER: C
+
+Which command-line utility can request an HTTP page to test a server response?
+A. curl
+B. fdisk
+C. passwd
+D. mount
+ANSWER: A
+
+Why should a web server service be enabled to start on boot?
+A. So the website can return after a server restart
+B. So the instance changes its Region
+C. So the security group becomes stateless
+D. So S3 versioning starts automatically
+ANSWER: A
+
+What is one basic function of a domain name for an EC2-hosted website?
+A. Store all website files inside DNS
+B. Replace the operating system
+C. Increase the EC2 disk size
+D. Provide a human-readable name that resolves to the server's address
+ANSWER: D
+
+Which basic file format defines the structure of a static webpage served by EC2?
+A. CSV only
+B. AMI
+C. HTML
+D. PEM
+ANSWER: C
+
+What is the basic storage unit inside an Amazon S3 bucket?
+A. Object
+B. Subnet
+C. Security group
+D. EC2 instance
+ANSWER: A
+
+What identifies an S3 object within a bucket?
+A. Elastic IP allocation ID
+B. EC2 instance ID
+C. Availability Zone ID
+D. Object key
+ANSWER: D
+
+Which combination identifies an object in an S3 bucket?
+A. Instance type and subnet
+B. Bucket name and object key
+C. AMI and security group
+D. IAM user and Region
+ANSWER: B
+
+Which S3 operation adds a new local file to a bucket?
+A. Terminate
+B. Attach volume
+C. Reboot
+D. Upload
+ANSWER: D
+
+What is S3 object metadata?
+A. Information describing an object, such as content type
+B. A VPC route table
+C. A Linux login account
+D. An EC2 security group
+ANSWER: A
+
+Why is the Content-Type metadata important for an HTML file stored in S3?
+A. It changes the bucket's Region
+B. It assigns an EC2 private IP
+C. It helps clients interpret the file as HTML
+D. It disables object encryption
+ANSWER: C
+
+What does enabling S3 Block Public Access help prevent?
+A. Storage of HTML files
+B. All authorized private access
+C. Creation of any bucket
+D. Unintended public exposure through supported public access settings
+ANSWER: D
+
+Which AWS mechanism can grant permissions to objects in an S3 bucket?
+A. Subnet route table
+B. EBS snapshot
+C. EC2 key pair
+D. Bucket policy
+ANSWER: D
+
+Which permission is needed to read the contents of a specific S3 object through an IAM or bucket policy?
+A. s3:GetObject
+B. ec2:StartInstances
+C. iam:CreateUser
+D. s3:DeleteBucket
+ANSWER: A
+
+Which permission allows a principal to upload an object into a bucket?
+A. ec2:RunInstances
+B. s3:PutObject
+C. s3:GetBucketLocation only
+D. s3:ListAllMyBuckets
+ANSWER: B
+
+What does an S3 object prefix help organize?
+A. AWS Regions
+B. VPC security group IDs
+C. EC2 vCPU allocations
+D. Object keys that share a common beginning
+ANSWER: D
+
+Why should an S3 bucket name be chosen carefully?
+A. A bucket name cannot contain lowercase letters
+B. Every bucket must match an IAM username
+C. Bucket names must meet naming rules and be unique within the relevant S3 namespace
+D. Bucket names determine EC2 CPU speed
+ANSWER: C
+
+Which S3 storage class is designed for infrequently accessed data that still needs millisecond access?
+A. S3 Glacier Flexible Retrieval
+B. S3 Express One Zone only
+C. S3 Glacier Deep Archive
+D. S3 Standard-IA
+ANSWER: D
+
+Which S3 storage class stores data in a single Availability Zone and is intended for infrequent access?
+A. S3 Standard-IA
+B. S3 Glacier Deep Archive
+C. S3 One Zone-IA
+D. S3 Standard
+ANSWER: C
+
+Which S3 storage class can automatically move objects between access tiers based on changing access patterns?
+A. S3 Intelligent-Tiering
+B. S3 One Zone-IA only
+C. S3 Glacier Deep Archive only
+D. S3 Standard only
+ANSWER: A
+
+Which S3 storage class is intended for long-term archival data that is rarely retrieved?
+A. S3 Express One Zone
+B. S3 Standard
+C. S3 Glacier Deep Archive
+D. S3 Standard-IA
+ANSWER: C
+
+Which S3 feature can transition objects to a different storage class based on rules?
+A. Elastic IP association
+B. Security group
+C. Lifecycle configuration
+D. EC2 user data
+ANSWER: C
+
+A file is needed frequently by a website. Which is a sensible default storage class?
+A. S3 Glacier Flexible Retrieval
+B. S3 Glacier Deep Archive
+C. S3 One Zone-IA
+D. S3 Standard
+ANSWER: D
+
+Which factor should be considered when selecting an S3 storage class?
+A. IAM username length
+B. EC2 key pair filename
+C. SSH port number
+D. Expected access frequency and retrieval needs
+ANSWER: D
+
+Which S3 bucket feature is configured to serve static website content from a website endpoint?
+A. VPC Flow Logs
+B. Static website hosting
+C. EBS encryption
+D. EC2 instance metadata
+ANSWER: B
+
+Which file is typically configured as the index document for an S3 static website?
+A. index.html
+B. instance.json
+C. volume.img
+D. private.pem
+ANSWER: A
+
+What type of content can S3 static website hosting directly serve?
+A. A server-side PHP application runtime
+B. A continuously running Python web server
+C. HTML, CSS, JavaScript, and images
+D. An EC2 operating system
+ANSWER: C
+
+What is the purpose of an S3 website error document?
+A. Provide EC2 SSH credentials
+B. Display a custom page when certain website errors occur
+C. Create a new S3 Region
+D. Assign an EBS volume
+ANSWER: B
+
+Which S3 endpoint type is used for native static website hosting?
+A. IAM sign-in endpoint
+B. S3 website endpoint
+C. EBS snapshot endpoint
+D. EC2 instance metadata endpoint
+ANSWER: B
+
+Which protocol is supported directly by S3 static website endpoints?
+A. HTTP
+B. SSH
+C. HTTPS only
+D. RDP
+ANSWER: A
+
+What AWS service is commonly placed in front of a private S3 bucket to provide HTTPS delivery of a static website?
+A. Amazon EC2 Auto Scaling
+B. Amazon CloudFront
+C. AWS CloudShell
+D. Amazon EBS
+ANSWER: B
+
+Why does enabling S3 static website hosting alone not make every object publicly readable?
+A. All S3 objects are public by default
+B. Object access permissions and public access controls are separate
+C. The bucket must contain an AMI
+D. Website hosting creates an EC2 security group
+ANSWER: B
+
+What happens when an S3-hosted static website refers to a CSS file that was never uploaded?
+A. The browser cannot load that stylesheet
+B. S3 automatically creates the stylesheet
+C. An EC2 instance is launched
+D. The bucket is deleted
+ANSWER: A

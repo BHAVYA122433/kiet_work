@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIET AWS Mock Test</title>
+<style>
+:root { color-scheme: light; --ink:#162943; --muted:#53647a; --paper:#fff; --page:#edf2f8; --line:#d5e0eb; --navy:#122a49; --blue:#1955b6; --selected:#eaf2ff; --green:#156345; --red:#9a3034; font: 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); }
+button { font:inherit; cursor:pointer; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible, input:focus-visible { outline:3px solid #c77309; outline-offset:3px; }
+[hidden] { display:none !important; }
+header { background:var(--navy); color:white; border-bottom:4px solid #ffbd61; }
+.hero, main { width:min(1040px, calc(100% - 36px)); margin:auto; }
+.hero { padding:29px 0 31px; }
+.eyebrow { color:#ffd395; font-size:.75rem; font-weight:750; text-transform:uppercase; letter-spacing:.14em; margin:0 0 6px; }
+h1 { font-size:clamp(1.95rem,5vw,3rem); line-height:1.06; margin:0 0 8px; letter-spacing:-.045em; }
+.hero p:last-child { margin:0; color:#d4e2f4; }
+main { margin-block:22px 34px; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 265px; align-items:start; gap:16px; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:clamp(16px,3.4vw,31px); box-shadow:0 7px 21px #17386009; min-width:0; }
+.sidebar { padding:18px; }
+.kicker { color:var(--blue); font-size:.8rem; letter-spacing:.065em; text-transform:uppercase; font-weight:750; margin:0 0 9px; }
+h2 { margin:0 0 17px; font-size:clamp(1.35rem,3.1vw,1.85rem); line-height:1.24; letter-spacing:-.026em; }
+.score h2 { margin-bottom:5px; }
+h3 { margin:0 0 6px; font-size:1rem; }
+.muted { color:var(--muted); }
+.options { display:grid; gap:9px; }
+.option, .review-option { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-height:50px; }
+.option { cursor:pointer; }
+.option:hover { border-color:#7193be; }
+.option:has(input:checked) { border-color:var(--blue); background:var(--selected); }
+.option input { accent-color:var(--blue); margin:0; width:16px; height:16px; flex:none; }
+.option .letter, .review-option .letter { font-weight:750; color:var(--muted); flex:none; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:18px; }
+.actions .end { margin-left:auto; }
+.button { border:1px solid #bfcfe1; border-radius:8px; background:white; color:var(--ink); font-weight:650; padding:9px 13px; min-height:43px; }
+.button:not(:disabled):hover { background:var(--selected); }
+.button.primary { background:var(--blue); color:white; border-color:var(--blue); }
+.button.primary:hover { background:#143f85; }
+progress { display:block; accent-color:var(--blue); width:100%; height:9px; margin:9px 0 14px; }
+.progress-label { margin:0; font-size:.86rem; }
+.palette { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.number { border:1px solid var(--line); border-radius:7px; background:white; color:var(--muted); padding:6px 0; min-height:36px; font-size:.84rem; font-weight:650; }
+.number.answered { background:var(--selected); color:#174482; border-color:#a5bde5; }
+.number[aria-current="step"] { outline:2px solid var(--blue); outline-offset:1px; color:var(--blue); }
+.number:hover { border-color:var(--blue); }
+.score { margin-bottom:16px; }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:16px 0 0; }
+.metric { background:#f2f5f9; border-radius:10px; padding:9px 11px; }
+.metric strong { display:block; font-size:clamp(1.15rem,3vw,1.7rem); line-height:1.16; }
+.metric span { font-size:.79rem; color:var(--muted); }
+.metric.pass strong { color:var(--green); }
+.metric.fail strong { color:var(--red); }
+.filters { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+.filters button[aria-pressed="true"] { background:var(--selected); border-color:var(--blue); color:var(--blue); }
+.review-item { border:1px solid var(--line); border-radius:10px; overflow-wrap:anywhere; margin-top:10px; }
+.review-item summary { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px; cursor:pointer; font-weight:650; }
+.review-item summary::after { content:"+"; color:var(--muted); font-size:1.2rem; flex:none; }
+.review-item[open] summary::after { content:"−"; }
+.review-item summary span:first-child { flex:1; }
+.tag { font-size:.74rem; color:var(--muted); white-space:nowrap; }
+.tag.pass { color:var(--green); }
+.tag.fail { color:var(--red); }
+.review-body { padding:0 12px 12px; }
+.review-option { margin-top:5px; font-size:.92rem; min-height:42px; }
+.review-option.pass { background:#eaf8f0; color:var(--green); border-color:#9bc9ae; }
+.review-option.fail { background:#fff0f0; color:var(--red); border-color:#e0aaaa; }
+dialog { border:1px solid var(--line); border-radius:15px; color:var(--ink); max-width:min(430px,calc(100% - 30px)); padding:23px; box-shadow:0 16px 45px #122a493d; }
+dialog::backdrop { background:#0d233a8f; }
+dialog p { margin:0; }
+@media(max-width:730px) { .layout { grid-template-columns:1fr; } .palette { grid-template-columns:repeat(10,minmax(0,1fr)); } }
+@media(max-width:420px) { .hero, main { width:calc(100% - 24px); } .hero { padding:22px 0; } .palette { grid-template-columns:repeat(6,minmax(0,1fr)); } .actions .end { margin-left:0; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <p class="eyebrow">KIET · IBM Track</p>
+    <h1>AWS Mock Test</h1>
+    <p>30 questions from your KIET mock. See your answers and score after submitting.</p>
+  </div>
+</header>
+<main>
+  <div id="attempt" class="layout">
+    <section class="card" aria-labelledby="prompt">
+      <p class="kicker" id="position"></p>
+      <h2 id="prompt" tabindex="-1"></h2>
+      <div id="options" class="options" role="radiogroup" aria-labelledby="prompt"></div>
+      <div class="actions">
+        <button class="button" type="button" id="previous">Previous</button>
+        <button class="button" type="button" id="next">Next</button>
+        <button class="button primary end" type="button" id="submit">Submit quiz</button>
+      </div>
+    </section>
+    <aside class="card sidebar">
+      <h3>Question navigator</h3>
+      <p id="progress-label" class="progress-label muted" aria-live="polite"></p>
+      <progress id="progress" max="30" value="0" aria-label="Questions answered"></progress>
+      <nav id="palette" class="palette" aria-label="Jump to a question"></nav>
+    </aside>
+  </div>
+  <div id="results" hidden>
+    <section class="card score" aria-labelledby="results-title">
+      <p class="kicker">Results</p>
+      <h2 id="results-title" tabindex="-1"></h2>
+      <div class="metrics" id="metrics"></div>
+      <div class="actions"><button class="button primary" type="button" id="retake">Retake quiz</button></div>
+    </section>
+    <section class="card" aria-labelledby="review-title">
+      <h3 id="review-title">Review answers</h3>
+      <div class="filters" id="filters" aria-label="Filter answers">
+        <button class="button" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="button" type="button" data-filter="wrong" aria-pressed="false">Wrong</button>
+        <button class="button" type="button" data-filter="unanswered" aria-pressed="false">Skipped</button>
+      </div>
+      <div id="review"></div>
+    </section>
+  </div>
+</main>
+<dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <form method="dialog">
+    <h2 id="confirm-title">Submit quiz?</h2>
+    <p class="muted" id="confirm-message"></p>
+    <div class="actions">
+      <button class="button" value="cancel" autofocus>Keep answering</button>
+      <button class="button primary" value="submit">Submit quiz</button>
+    </div>
+  </form>
+</dialog>
+<script>
+"use strict";
+const questions = [
+  {
+    "prompt": "What does AWS stand for?",
+    "options": [
+      "Advanced Wireless System",
+      "Automated Web Software",
+      "Amazon Web Services",
+      "Amazon Website Storage"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which company provides Amazon Web Services (AWS)?",
+    "options": [
+      "Amazon",
+      "Microsoft",
+      "Google",
+      "IBM"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "Which AWS service can send notifications to subscribers?",
+    "options": [
+      "Amazon SNS",
+      "Amazon EC2",
+      "Amazon EBS",
+      "Amazon VPC"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "Which service can run code without managing servers?",
+    "options": [
+      "Amazon EBS",
+      "AWS Lambda",
+      "Amazon VPC",
+      "Amazon Route 53"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What does EC2 stand for?",
+    "options": [
+      "Elastic Content Cache",
+      "External Cloud Connection",
+      "Elastic Compute Cloud",
+      "Easy Computer Console"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is the purpose of an EC2 security group?",
+    "options": [
+      "To control allowed network traffic for associated resources",
+      "To store website images",
+      "To calculate monthly bills",
+      "To create database tables"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "Which AWS service is used for object storage?",
+    "options": [
+      "Amazon VPC",
+      "Amazon EC2",
+      "Amazon RDS",
+      "Amazon S3"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which service monitors AWS resources and metrics?",
+    "options": [
+      "Amazon DynamoDB",
+      "Amazon CloudWatch",
+      "Amazon Route 53",
+      "Amazon S3"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is an Availability Zone in AWS?",
+    "options": [
+      "An IAM username",
+      "A separate location within an AWS Region",
+      "A billing report",
+      "An S3 object"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which is a benefit of cloud computing?",
+    "options": [
+      "Eliminating the need for internet access",
+      "Always purchasing physical servers",
+      "Paying for resources based on usage",
+      "Using only one computer"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which AWS service provides block storage volumes for EC2 instances?",
+    "options": [
+      "Amazon CloudFront",
+      "Amazon Route 53",
+      "Amazon EBS",
+      "AWS IAM"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is the AWS Free Tier intended to provide?",
+    "options": [
+      "Access to eligible AWS services within specified free usage limits",
+      "Free physical servers delivered to users",
+      "Unlimited free use of every AWS service",
+      "Unlimited internet access everywhere"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "Which AWS service delivers content to users through a global network of edge locations?",
+    "options": [
+      "Amazon EBS",
+      "AWS CloudTrail",
+      "Amazon RDS",
+      "Amazon CloudFront"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which AWS service provides a managed NoSQL database?",
+    "options": [
+      "Amazon EBS",
+      "Amazon Route 53",
+      "Amazon DynamoDB",
+      "Amazon EC2"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which AWS service is a managed relational database service?",
+    "options": [
+      "Amazon S3",
+      "Amazon CloudFront",
+      "AWS Lambda",
+      "Amazon RDS"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which action is a good security practice for an AWS account?",
+    "options": [
+      "Enable multi-factor authentication (MFA)",
+      "Share the root user password with classmates",
+      "Make every S3 bucket public",
+      "Disable all access controls"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "Which AWS service distributes incoming application traffic across multiple targets?",
+    "options": [
+      "AWS IAM",
+      "Amazon S3",
+      "Amazon CloudTrail",
+      "Elastic Load Balancing"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which AWS service is used for DNS?",
+    "options": [
+      "Amazon Route 53",
+      "Amazon EBS",
+      "AWS IAM",
+      "Amazon RDS"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "What is an S3 bucket?",
+    "options": [
+      "A database table",
+      "A virtual network cable",
+      "A container for storing objects",
+      "A user account"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "Which AWS tool helps estimate the cost of planned AWS resources?",
+    "options": [
+      "Amazon CloudTrail",
+      "AWS IAM",
+      "Amazon Route 53",
+      "AWS Pricing Calculator"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which AWS service records account API activity for auditing?",
+    "options": [
+      "Amazon EFS",
+      "Amazon CloudTrail",
+      "Amazon EC2",
+      "Amazon S3"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "Which service helps manage users and permissions in AWS?",
+    "options": [
+      "Amazon CloudFront",
+      "Amazon SQS",
+      "Amazon EBS",
+      "AWS IAM"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "What is cloud computing?",
+    "options": [
+      "Printing documents over a network",
+      "Installing software only from DVDs",
+      "Using only offline computers",
+      "Delivering computing services over the internet"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "What does Auto Scaling help do?",
+    "options": [
+      "Adjust computing capacity based on demand",
+      "Change an AWS account password automatically",
+      "Register domain names",
+      "Store files in a bucket"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "What does IAM stand for?",
+    "options": [
+      "Instance Allocation Method",
+      "Internet Access Management",
+      "Identity and Access Management",
+      "Internal Application Monitor"
+    ],
+    "answer": 2
+  },
+  {
+    "prompt": "What is an Amazon VPC?",
+    "options": [
+      "A type of physical laptop",
+      "An AWS invoice",
+      "An object storage format",
+      "A virtual network in AWS"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Which AWS service provides virtual servers?",
+    "options": [
+      "Amazon EC2",
+      "Amazon Route 53",
+      "Amazon CloudWatch",
+      "Amazon S3"
+    ],
+    "answer": 0
+  },
+  {
+    "prompt": "What is an AWS Region?",
+    "options": [
+      "A single virtual machine",
+      "A password for AWS accounts",
+      "A type of storage bucket",
+      "A geographical area containing AWS data centers"
+    ],
+    "answer": 3
+  },
+  {
+    "prompt": "Under the AWS shared responsibility model, who is responsible for physical security of AWS data centers?",
+    "options": [
+      "The AWS customer",
+      "AWS",
+      "The customer's employees only",
+      "The customer's internet provider"
+    ],
+    "answer": 1
+  },
+  {
+    "prompt": "What is an Amazon Machine Image (AMI) used for?",
+    "options": [
+      "Viewing a billing invoice",
+      "Launching an EC2 instance",
+      "Registering a domain name",
+      "Creating an IAM password"
+    ],
+    "answer": 1
+  }
+];
+const total = questions.length;
+const storageKey = "kiet-aws-mock-quiz-v1";
+const letters = "ABCD";
+const el = id => document.getElementById(id);
+const make = (tag, className, content) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+};
+
+let index = 0;
+let selections = Array(total).fill(null);
+let submitted = false;
+let filter = "all";
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({index, selections, submitted}));
+  } catch {
+    // The quiz remains usable in browsers that restrict file storage.
+  }
+}
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!Array.isArray(saved?.selections) || saved.selections.length !== total) return;
+    selections = saved.selections.map(value => Number.isInteger(value) && value >= 0 && value < 4 ? value : null);
+    if (Number.isInteger(saved.index) && saved.index >= 0 && saved.index < total) index = saved.index;
+    submitted = saved.submitted === true;
+  } catch {
+    // A fresh attempt is ready if saved progress cannot be read.
+  }
+}
+
+const palette = questions.map((_, questionIndex) => {
+  const button = make("button", "number", String(questionIndex + 1));
+  button.type = "button";
+  button.addEventListener("click", () => goTo(questionIndex));
+  el("palette").append(button);
+  return button;
+});
+
+function updateProgress() {
+  const answered = selections.filter(value => value !== null).length;
+  el("progress-label").textContent = answered + " / " + total + " answered";
+  el("progress").value = answered;
+  palette.forEach((button, questionIndex) => {
+    const isAnswered = selections[questionIndex] !== null;
+    button.classList.toggle("answered", isAnswered);
+    button.setAttribute("aria-label", "Question " + (questionIndex + 1) + (isAnswered ? ", answered" : ", unanswered"));
+    if (questionIndex === index) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+}
+
+function renderQuestion() {
+  const question = questions[index];
+  el("position").textContent = "Question " + (index + 1) + " of " + total;
+  el("prompt").textContent = question.prompt;
+  const options = question.options.map((option, optionIndex) => {
+    const label = make("label", "option");
+    const input = make("input");
+    input.type = "radio";
+    input.name = "question-" + index;
+    input.checked = selections[index] === optionIndex;
+    input.addEventListener("change", () => {
+      selections[index] = optionIndex;
+      updateProgress();
+      save();
+    });
+    label.append(input, make("span", "letter", letters[optionIndex] + "."), make("span", "", option));
+    return label;
+  });
+  el("options").replaceChildren(...options);
+  el("previous").disabled = index === 0;
+  el("next").disabled = index === total - 1;
+  updateProgress();
+}
+
+function goTo(questionIndex) {
+  if (questionIndex < 0 || questionIndex >= total) return;
+  index = questionIndex;
+  renderQuestion();
+  save();
+  el("prompt").focus();
+}
+
+function outcome(questionIndex) {
+  const selected = selections[questionIndex];
+  if (selected === null) return "unanswered";
+  return selected === questions[questionIndex].answer ? "correct" : "wrong";
+}
+
+function renderResults() {
+  const correct = questions.filter((_, i) => outcome(i) === "correct").length;
+  const wrong = questions.filter((_, i) => outcome(i) === "wrong").length;
+  const skipped = total - correct - wrong;
+  el("results-title").textContent = correct + " / " + total + " correct";
+  const figures = [
+    [correct, "Correct", "pass"], [wrong, "Wrong", "fail"],
+    [skipped, "Skipped", ""], [Math.round(100 * correct / total) + "%", "Score", ""]
+  ];
+  el("metrics").replaceChildren(...figures.map(([value, label, style]) => {
+    const metric = make("div", "metric " + style);
+    metric.append(make("strong", "", value), make("span", "", label));
+    return metric;
+  }));
+  renderReview();
+}
+
+function renderReview() {
+  const labels = { correct: "Correct", wrong: "Wrong", unanswered: "Skipped" };
+  const styles = { correct: "pass", wrong: "fail", unanswered: "" };
+  el("filters").querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  });
+  const entries = [];
+  questions.forEach((question, questionIndex) => {
+    const status = outcome(questionIndex);
+    if (filter !== "all" && status !== filter) return;
+    const chosen = selections[questionIndex];
+    const details = make("details", "review-item");
+    const summary = make("summary");
+    summary.append(make("span", "", (questionIndex + 1) + ". " + question.prompt),
+      make("span", "tag " + styles[status], labels[status]));
+    const body = make("div", "review-body");
+    question.options.forEach((option, optionIndex) => {
+      const isKey = optionIndex === question.answer;
+      const isChosen = optionIndex === chosen;
+      const style = isKey ? "pass" : isChosen ? "fail" : "";
+      const note = isKey && isChosen ? " (your answer, correct)" : isKey ? " (correct answer)" : isChosen ? " (your answer)" : "";
+      const row = make("div", "review-option " + style);
+      row.append(make("span", "letter", letters[optionIndex] + "."), make("span", "", option + note));
+      body.append(row);
+    });
+    details.append(summary, body);
+    details.open = filter !== "all";
+    entries.push(details);
+  });
+  el("review").replaceChildren(...(entries.length ? entries : [make("p", "muted", "No " + labels[filter].toLowerCase() + " answers.")]));
+}
+
+function showScreen() {
+  el("attempt").hidden = submitted;
+  el("results").hidden = !submitted;
+  if (submitted) renderResults();
+  else renderQuestion();
+}
+
+function submit() {
+  submitted = true;
+  save();
+  showScreen();
+  el("results-title").focus();
+  window.scrollTo(0, 0);
+}
+
+el("previous").addEventListener("click", () => goTo(index - 1));
+el("next").addEventListener("click", () => goTo(index + 1));
+el("submit").addEventListener("click", () => {
+  const remaining = selections.filter(value => value === null).length;
+  if (remaining === 0) {
+    submit();
+    return;
+  }
+  const dialog = el("confirmation");
+  el("confirm-message").textContent = remaining === 1 ? "You have 1 unanswered question." : "You have " + remaining + " unanswered questions.";
+  dialog.returnValue = "cancel";
+  dialog.showModal();
+});
+el("confirmation").addEventListener("close", event => {
+  if (event.target.returnValue === "submit") submit();
+});
+el("retake").addEventListener("click", () => {
+  selections = Array(total).fill(null);
+  index = 0;
+  filter = "all";
+  submitted = false;
+  save();
+  showScreen();
+  el("prompt").focus();
+  window.scrollTo(0, 0);
+});
+el("filters").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  filter = button.dataset.filter;
+  renderReview();
+});
+
+restore();
+showScreen();
+</script>
+</body>
+</html>

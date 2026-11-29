@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Cloud Foundations · 100 MCQs</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#172946; --muted:#53657a; --navy:#122742; --paper:#fff;
+  --bg:#eef3f9; --line:#d4dfea; --blue:#1953a7; --blue-light:#eaf2ff;
+  --green:#146044; --green-light:#eaf7ef; --red:#992b38; --red-light:#fceef0;
+  --amber:#84500b; --amber-light:#fff0d8;
+  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); }
+button, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:default; opacity:.48; }
+button:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #c87812; outline-offset:3px; }
+[hidden] { display:none !important; }
+.shell { width:min(1160px, calc(100% - 36px)); margin-inline:auto; }
+header { background:var(--navy); border-bottom:4px solid #ffbc65; color:white; }
+.hero { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:26px; }
+.eyebrow { margin:0 0 4px; color:#ffd398; font-size:.76rem; font-weight:750; text-transform:uppercase; letter-spacing:.12em; }
+h1 { margin:0; font-size:clamp(1.8rem,4vw,2.75rem); letter-spacing:-.045em; line-height:1.1; }
+.hero p:last-child { margin:7px 0 0; color:#d1e0f2; font-size:.93rem; }
+.global-progress { display:flex; flex:0 0 auto; gap:18px; padding:10px 14px; border:1px solid #ffffff3a; border-radius:12px; }
+.global-progress span { display:block; font-size:.77rem; color:#d1e0f2; }
+.global-progress strong { display:block; font-size:1.1rem; color:white; }
+main { margin-block:20px 35px; }
+.card { min-width:0; padding:clamp(16px,3vw,27px); background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 24px #12274209; }
+.topic-bar { margin-bottom:14px; padding-block:14px; display:grid; grid-template-columns:minmax(240px, 400px) minmax(0, 1fr); align-items:center; gap:12px 20px; }
+.topic-bar label { display:block; padding-bottom:4px; color:var(--muted); font-size:.82rem; font-weight:700; }
+.topic-bar select { width:100%; padding:7px 9px; min-height:43px; border:1px solid #b6c6d8; border-radius:8px; background:#f8fafd; font-weight:650; }
+.topic-description { color:var(--muted); margin:4px 0 0; font-size:.92rem; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px, 255px); align-items:start; gap:14px; }
+.meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px 10px; margin-bottom:11px; font-size:.8rem; color:var(--muted); }
+.level { padding:2px 8px; border-radius:5px; font-weight:750; font-size:.8rem; }
+.level-0 { color:var(--green); background:var(--green-light); }
+.level-1 { color:var(--amber); background:var(--amber-light); }
+.level-2 { color:#712570; background:#f6eafa; }
+h2 { margin:0; font-size:clamp(1.2rem,2.6vw,1.58rem); line-height:1.33; letter-spacing:-.02em; }
+.instruction { margin:10px 0; font-size:.88rem; color:var(--muted); }
+.options { display:grid; gap:8px; }
+.option { display:flex; align-items:center; gap:10px; width:100%; min-height:48px; border:1px solid var(--line); border-radius:9px; padding:8px 11px; background:var(--paper); text-align:left; }
+.option:not(:disabled):hover { border-color:#7a9cc5; background:#f7faff; }
+.option:disabled { opacity:1; }
+.option.chosen { border-color:var(--blue); background:var(--blue-light); }
+.option.correct { border-color:#95c3a6; color:var(--green); background:var(--green-light); }
+.option.incorrect { border-color:#d8a2a9; color:var(--red); background:var(--red-light); }
+.option .letter { flex:none; display:grid; place-items:center; width:27px; height:27px; border-radius:5px; background:#e9eff6; font-size:.8rem; font-weight:750; }
+.option .copy { flex:auto; min-width:0; overflow-wrap:anywhere; }
+.option .mark { flex:none; font-size:.76rem; font-weight:700; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:15px; }
+.button { padding:7px 12px; min-height:42px; border:1px solid #bacadd; border-radius:8px; background:white; font-weight:680; }
+.button:not(:disabled):hover { background:var(--blue-light); }
+.button.primary { background:var(--blue); color:white; border-color:var(--blue); }
+.button.primary:not(:disabled):hover { background:#133e7e; }
+.button.next { margin-left:auto; }
+.feedback { margin-top:14px; padding:13px 15px; border:1px solid var(--line); border-left:4px solid var(--green); border-radius:8px; background:#f4faf6; }
+.feedback.wrong { border-left-color:var(--red); background:#fcf5f6; }
+.feedback h3 { margin:0; color:var(--green); font-size:1.06rem; }
+.feedback.wrong h3 { color:var(--red); }
+.feedback p { margin:6px 0; }
+.feedback ul { margin:5px 0 8px; padding-left:22px; }
+.feedback li + li { margin-top:4px; }
+.feedback details { padding-top:7px; border-top:1px solid #cddadf; }
+.feedback summary { cursor:pointer; color:var(--blue); font-weight:650; }
+.feedback .update { font-size:.88rem; color:var(--muted); margin-top:9px; }
+.navigator { padding:15px; }
+.navigator h3 { margin:0 0 4px; font-size:.99rem; }
+.navigator p { margin:0; font-size:.84rem; color:var(--muted); }
+progress { display:block; width:100%; height:9px; accent-color:var(--blue); margin:8px 0 12px; }
+.nav-tier + .nav-tier { margin-top:10px; }
+.nav-tier .level { display:inline-block; margin-bottom:5px; }
+.palette { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+.number { min-height:34px; padding:3px 0; border:1px solid var(--line); border-radius:6px; background:white; color:var(--muted); font-size:.8rem; font-weight:700; }
+.number.correct { color:var(--green); background:var(--green-light); border-color:#95c3a6; }
+.number.incorrect { color:var(--red); background:var(--red-light); border-color:#d8a2a9; }
+.number[aria-current="step"] { outline:2px solid var(--blue); outline-offset:1px; }
+footer { margin:13px 0 0; display:flex; flex-wrap:wrap; gap:7px 14px; align-items:center; justify-content:space-between; font-size:.8rem; color:var(--muted); }
+footer button { padding:3px 5px; border:0; background:none; color:var(--muted); text-decoration:underline; }
+@media(max-width:750px) {
+  .layout { grid-template-columns:1fr; }
+  .palette { grid-template-columns:repeat(10,minmax(0,1fr)); }
+  .topic-bar { grid-template-columns:1fr; gap:3px; }
+}
+@media(max-width:460px) {
+  .shell { width:calc(100% - 24px); }
+  .hero { flex-wrap:wrap; padding-block:17px; }
+  .global-progress { width:100%; padding:6px 10px; }
+  .global-progress div { display:flex; align-items:baseline; gap:5px; }
+  .global-progress strong { font-size:.94rem; }
+  .palette { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .option { flex-wrap:wrap; gap:7px; }
+  .option .copy { flex:1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell hero">
+    <div>
+      <p class="eyebrow">100 questions · 10 concepts</p>
+      <h1>AWS Cloud Foundations</h1>
+      <p>Easy → Medium → Hard, with feedback after every answer.</p>
+    </div>
+    <div class="global-progress" aria-label="Overall progress">
+      <div><strong id="overall-answered">0 / 100</strong><span>Answered</span></div>
+      <div><strong id="overall-correct">0</strong><span>Correct</span></div>
+      <div><strong id="overall-wrong">0</strong><span>Wrong</span></div>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="card topic-bar" aria-label="Select a concept">
+    <div>
+      <label for="topic">AWS concept</label>
+      <select id="topic" aria-describedby="topic-description"></select>
+    </div>
+    <p class="topic-description" id="topic-description"></p>
+  </section>
+  <div class="layout">
+    <section class="card" aria-labelledby="prompt">
+      <div class="meta">
+        <span id="level" class="level"></span>
+        <span id="position"></span>
+        <span aria-hidden="true">·</span>
+        <span id="source-number"></span>
+      </div>
+      <h2 id="prompt" tabindex="-1"></h2>
+      <p class="instruction" id="instruction"></p>
+      <div class="options" id="options" role="group" aria-labelledby="prompt" aria-describedby="instruction"></div>
+      <section class="feedback" id="feedback" aria-labelledby="feedback-title" hidden></section>
+      <div class="actions">
+        <button class="button" id="previous" type="button">Previous</button>
+        <button class="button primary" id="check" type="button" hidden disabled>Check answer</button>
+        <button class="button next" id="next" type="button">Next question</button>
+      </div>
+    </section>
+    <aside class="card navigator" aria-labelledby="navigator-heading">
+      <h3 id="navigator-heading">Concept progress</h3>
+      <p id="topic-progress"></p>
+      <progress id="progress" value="0" max="1" aria-label="Questions answered in this concept"></progress>
+      <nav id="palette" aria-label="Jump to a question"></nav>
+    </aside>
+  </div>
+  <footer>
+    <span>Source: AWS Cloud Foundations practice PDF, Q1–100.</span>
+    <button id="reset" type="button">Reset progress</button>
+  </footer>
+  <noscript>Enable JavaScript in your browser to take the quiz.</noscript>
+</main>
+<script>
+"use strict";
+const topics = [{"id":"ec2","name":"EC2 fundamentals","description":"Instances, instance types, Regions, and status checks","questions":[{"id":1,"prompt":"What does an Amazon EC2 instance represent?","options":["A DNS record","An S3 storage bucket","A virtual server running in AWS","A physical router in a VPC"],"answers":[2],"level":0,"why":["An EC2 instance is a cloud server with its own virtual compute, memory, and networking resources."]},{"id":2,"prompt":"Which EC2 resource specifies the combination of vCPUs and memory available to a virtual server?","options":["Security group","AMI name","Instance type","Key pair"],"answers":[2],"level":0,"why":["The instance type specifies the hardware profile of the server, including its number of vCPUs and amount of RAM."]},{"id":4,"prompt":"What does the vCPU specification of an EC2 instance describe?","options":["Available public IP addresses","Number of EBS volumes","Virtual processing capacity","Number of AWS accounts"],"answers":[2],"level":0,"why":["A vCPU is a unit of virtual processing capacity available to the instance."]},{"id":5,"prompt":"Which AWS infrastructure component is an isolated location within an AWS Region?","options":["Availability Zone","Route table","IAM policy","S3 object"],"answers":[0],"level":0,"why":["A Region contains Availability Zones that are isolated from one another to reduce the impact of local disruptions."]},{"id":8,"prompt":"Which instance state indicates that the operating system is expected to be available for use?","options":["Stopping","Running","Pending","Terminated"],"answers":[1],"level":0,"why":["Running means EC2 has started the instance. Check the instance status and application separately if you need to confirm it can accept requests."]},{"id":11,"prompt":"What is the purpose of assigning a Name tag to an EC2 instance?","options":["Enable HTTPS encryption","Assign an Elastic IP","Make the instance easier to identify","Automatically install a web server"],"answers":[2],"level":0,"why":["The Name tag provides a readable label so you can distinguish instances in the console."]},{"id":12,"prompt":"Which AWS console page lists the EC2 instances in the currently selected Region?","options":["S3 Buckets","IAM Users","Route 53 Hosted Zones","EC2 Instances"],"answers":[3],"level":0,"why":["The EC2 Instances page displays the instances in the selected Region. Change Regions to see instances launched elsewhere."]},{"id":34,"prompt":"What is an EC2 instance ID used for?","options":["Selecting an S3 storage class","Specifying a web browser version","Uniquely identifying an instance within AWS","Serving as its Linux password"],"answers":[2],"level":0,"why":["An instance ID identifies a particular EC2 instance even if several instances have the same Name tag."]},{"id":6,"prompt":"When launching an EC2 instance, why must a Region be selected?","options":["To select the administrator password","To choose the geographical area where resources are created","To set the website's domain name","To choose an IAM username"],"answers":[1],"level":1,"why":["Selecting a Region determines the geographic area in which AWS creates the instance. The subnet determines its Availability Zone within that Region."]},{"id":7,"prompt":"What is the primary purpose of EC2 instance metadata?","options":["Replace security group rules","Provide information about the running instance","Store backup copies of all S3 objects","Create new AWS Regions"],"answers":[1],"level":1,"why":["Instance metadata gives the instance information about itself, such as its instance ID and network details."]},{"id":9,"prompt":"Which EC2 status check assesses issues with the underlying AWS infrastructure?","options":["IAM password check","System status check","S3 access check","Instance status check"],"answers":[1],"level":1,"why":["A system status check looks at the AWS infrastructure hosting the instance, such as the underlying host or network."]},{"id":3,"prompt":"Which part of an EC2 instance type name indicates its instance family in t3.micro?","options":["The period","The number 3","The letter t","The word micro"],"answers":[2],"level":2,"why":["The PDF keys C because the letter t identifies the series. In AWS terminology, t3 is the full family, 3 is the generation, and micro is the size."],"reference":"https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"},{"id":10,"prompt":"Which EC2 status check can detect problems affecting the instance operating system or its network configuration?","options":["Region status check","Instance status check","S3 replication check","Billing status check"],"answers":[1],"level":2,"why":["Instance status checks look for issues affecting the guest instance, such as a bad startup configuration or a problem reaching its network interface."]}]},{"id":"ami","name":"AMIs and instance lifecycle","description":"Launch images, stop, reboot, and terminate","questions":[{"id":13,"prompt":"What is the main purpose of an Amazon Machine Image (AMI)?","options":["Allocate public IP addresses","Store DNS records","Provide a template used to launch EC2 instances","Control incoming traffic"],"answers":[2],"level":0,"why":["An AMI is a reusable starting image used to launch an EC2 instance."]},{"id":14,"prompt":"Which component is commonly included in an AMI?","options":["An operating system image","A live security group connection","An AWS billing report","An Elastic IP allocation"],"answers":[0],"level":0,"why":["The AMI contains an operating system image and can also include preinstalled applications or other software."]},{"id":17,"prompt":"What happens when an EC2 instance is terminated?","options":["The instance cannot be restarted","Its private IP becomes an Elastic IP","It is automatically copied to another Region","It moves to the stopped state for later use"],"answers":[0],"level":0,"why":["Termination permanently ends that instance. To run the workload again, launch a new instance."]},{"id":22,"prompt":"Which EC2 action initiates an operating-system-level reboot without intentionally terminating the instance?","options":["Reboot instance","Create snapshot","Release Elastic IP","Terminate instance"],"answers":[0],"level":0,"why":["Reboot restarts the operating system on the existing instance."]},{"id":23,"prompt":"Which item can be selected when launching an instance to determine its base software environment?","options":["CloudWatch alarm name","AMI ID","S3 object key","Bucket ACL"],"answers":[1],"level":0,"why":["An AMI ID selects the image that supplies the base operating system and software."]},{"id":25,"prompt":"Which launch setting controls the number of EC2 instances created in one launch request?","options":["Security group description","Number of instances","Root volume size","Key pair name"],"answers":[1],"level":0,"why":["The number-of-instances field tells EC2 how many instances to create in that launch request."]},{"id":15,"prompt":"A student wants to launch a new Linux EC2 instance. Which launch setting determines the initial operating system?","options":["Security group","Subnet route table","Elastic IP","AMI"],"answers":[3],"level":1,"why":["The AMI supplies the initial operating system, so a Linux AMI launches the instance with Linux."]},{"id":16,"prompt":"What is a practical reason to create a custom AMI from a configured instance?","options":["Reuse its installed software and configuration when launching other instances","Automatically increase the VPC CIDR range","Make an S3 bucket public","Change every user's IAM password"],"answers":[0],"level":1,"why":["A custom AMI captures a configured software environment you can reuse on new instances."]},{"id":19,"prompt":"Which action is suitable when an EBS-backed instance is not needed overnight but must be used again tomorrow?","options":["Stop the instance","Terminate the instance","Delete its AMI","Delete its VPC"],"answers":[0],"level":1,"why":["Stopping lets you start the same EBS-backed instance tomorrow while keeping its EBS data."]},{"id":24,"prompt":"Why is an AMI useful for a classroom with multiple identical EC2 lab machines?","options":["It helps launch machines from a consistent starting image","It removes the need for a subnet","It automatically registers a domain name","It grants every student root account access"],"answers":[0],"level":1,"why":["Launching all lab machines from the same AMI gives them a consistent starting configuration."]},{"id":18,"prompt":"What is the difference between stopping and terminating an EBS-backed EC2 instance?","options":["Both operations permanently delete the instance","Stopping deletes the AMI; terminating preserves the running server","A stopped instance can normally be started again; a terminated one cannot","Termination only disconnects SSH"],"answers":[2],"level":2,"why":["Stopping an EBS-backed instance can preserve it for later use. Termination permanently ends that instance."]},{"id":20,"prompt":"What normally happens to data on an attached EBS root volume when an EC2 instance is stopped?","options":["It moves to S3 automatically","It is always erased","It is preserved","It is converted to instance-store storage"],"answers":[2],"level":2,"why":["An EBS volume persists independently of whether the attached instance is running, so stopping the instance preserves its data."]},{"id":21,"prompt":"Why should an administrator review the root volume's Delete on termination setting?","options":["It selects the VPC","It sets the CPU count","It controls whether SSH is enabled","It controls whether the volume is deleted when the instance is terminated"],"answers":[3],"level":2,"why":["Delete on termination determines what happens to that EBS volume when the instance is terminated. Check it before terminating an instance whose disk data you need."]}]},{"id":"remote","name":"EC2 access and startup","description":"SSH, key pairs, RDP, and user data","questions":[{"id":27,"prompt":"Which key pair component should be kept private by the person connecting to an EC2 instance?","options":["Instance ID","Private key","AMI ID","Public key"],"answers":[1],"level":0,"why":["The private key is the user's credential. Anyone who obtains it may be able to authenticate wherever the matching public key is authorized."]},{"id":28,"prompt":"Which protocol is commonly used for secure command-line access to a Linux EC2 instance?","options":["HTTP","SSH","FTP","SMTP"],"answers":[1],"level":0,"why":["SSH provides encrypted command-line access to a remote Linux server."]},{"id":29,"prompt":"Which default TCP port is associated with SSH?","options":["22","443","3389","80"],"answers":[0],"level":0,"why":["SSH normally listens on TCP port 22 unless the server has been configured to use a different port."]},{"id":30,"prompt":"Which default TCP port is commonly used by Remote Desktop Protocol (RDP) for Windows EC2 instances?","options":["25","3389","22","53"],"answers":[1],"level":0,"why":["TCP port 3389 is the default port for RDP, which provides remote Windows desktop access."]},{"id":35,"prompt":"Which console action can show the public IPv4 address of a running EC2 instance?","options":["Open the instance details","Open the S3 object versions","Open the IAM credential report","Open the AWS pricing calculator"],"answers":[0],"level":0,"why":["The instance details show its networking information, including its public IPv4 address if one is assigned."]},{"id":26,"prompt":"What is the purpose of an EC2 key pair when connecting to a Linux instance over SSH?","options":["Create a load balancer","Encrypt all S3 buckets","Allocate a subnet","Authenticate the user using public-key cryptography"],"answers":[3],"level":1,"why":["SSH uses the key pair to verify that the connecting user holds the private key corresponding to the authorized public key."]},{"id":31,"prompt":"Which launch-time feature allows a script to run automatically during an instance's initial boot?","options":["Network ACL","User data","Elastic IP","Bucket versioning"],"answers":[1],"level":1,"why":["EC2 user data supplies startup instructions, such as a script that installs packages during the first boot."]},{"id":36,"prompt":"Why should a student verify the instance state before trying to connect?","options":["A stopped or terminated instance cannot accept a normal remote connection","Only pending instances allow SSH","Instance state determines the S3 bucket name","Instance state controls the IAM password"],"answers":[0],"level":1,"why":["The operating system and remote access service must be running for the instance to accept a normal SSH or RDP connection."]},{"id":32,"prompt":"Which command is typically used on a Linux client to connect to an EC2 Linux server using an SSH private key?","options":["ssh -i key.pem username@host","curl -i key.pem username@host","mkdir -i key.pem username@host","ping -i key.pem username@host"],"answers":[0],"level":2,"why":["The -i option tells SSH which private key file to use. The username and host identify the remote login account and instance."]},{"id":33,"prompt":"A student cannot connect to a new Linux instance over SSH. Which setting should be checked first for inbound TCP port 22 access?","options":["AMI description tag","AWS Budgets alert","S3 lifecycle rule","Security group inbound rules"],"answers":[3],"level":2,"why":["The security group needs an inbound permission for TCP 22 from the student's allowed source. The SSH service and network route must also be available."]}]},{"id":"vpc","name":"VPC networking and IP addresses","description":"Subnets, routes, interfaces, and Elastic IPs","questions":[{"id":37,"prompt":"What is the purpose of a subnet in an Amazon VPC?","options":["Assign IAM permissions","Store AMI files","Replace EBS volumes","Divide the VPC IP address range into smaller networks"],"answers":[3],"level":0,"why":["A subnet takes a portion of the VPC address range and places resources in a smaller network within one Availability Zone."]},{"id":38,"prompt":"An EC2 instance needs a private address for communication within its VPC. Which address is used?","options":["Elastic IP only","Private IP address","Public DNS only","S3 object URL"],"answers":[1],"level":0,"why":["The private IP is the address normally used for communication inside the VPC."]},{"id":40,"prompt":"Which VPC component controls where subnet network traffic is directed?","options":["AMI","Key pair","IAM user group","Route table"],"answers":[3],"level":0,"why":["A route table maps a destination network to the next target for its traffic."]},{"id":56,"prompt":"What is the purpose of an Elastic IP address?","options":["Encrypt a private key","Increase EBS volume capacity","Create a new Availability Zone","Provide a static public IPv4 address that can be associated with a resource"],"answers":[3],"level":0,"why":["An Elastic IP is a stable public IPv4 address that you can associate with a suitable AWS resource."]},{"id":47,"prompt":"Which EC2 networking component represents a virtual network interface attached to an instance?","options":["S3 access point","Elastic Network Interface (ENI)","IAM role policy","EBS snapshot"],"answers":[1],"level":1,"why":["An ENI is a virtual network adapter for an instance. It can carry IP addresses and security groups."]},{"id":48,"prompt":"Why is a private subnet commonly used for a backend EC2 server?","options":["To automatically terminate the instance","To force the instance to use S3 instead of EBS","To avoid direct inbound access from the public internet","To make all ports publicly reachable"],"answers":[2],"level":1,"why":["A private subnet has no direct route to an Internet Gateway, which helps keep backend resources from being reached directly from the public internet."]},{"id":58,"prompt":"What should be done with an Elastic IP allocation that is no longer needed?","options":["Move it to an S3 bucket","Release it","Convert it into an AMI","Create a snapshot of it"],"answers":[1],"level":1,"why":["Release an unused Elastic IP allocation to return it and avoid keeping a chargeable public IPv4 address."]},{"id":39,"prompt":"What is required in addition to a public IPv4 address and permissive security rules for an EC2 instance to reach the internet through an internet gateway?","options":["An S3 bucket policy","A second AMI","An EBS snapshot","A route to the internet gateway"],"answers":[3],"level":2,"why":["The subnet's route table must direct internet-bound traffic to the Internet Gateway. A public IP and a security group rule cannot supply that route."]},{"id":57,"prompt":"Why might a student associate an Elastic IP with an EC2 web server?","options":["To keep a stable public IPv4 address across instance stop/start cycles","To make the root volume read-only","To change the server's operating system","To increase the number of vCPUs"],"answers":[0],"level":2,"why":["An associated Elastic IP provides a consistent public address after an ordinary EC2 stop and start."]}]},{"id":"ebs","name":"EC2 storage and backups","description":"EBS volumes, instance store, and snapshots","questions":[{"id":41,"prompt":"What is the primary purpose of an EBS volume attached to EC2?","options":["Filter incoming web requests","Provide block storage for the instance","Assign DNS names to websites","Manage IAM user passwords"],"answers":[1],"level":0,"why":["EBS acts like a virtual disk that presents block storage to the instance."]},{"id":43,"prompt":"What is an EBS snapshot?","options":["A point-in-time backup of an EBS volume","An IAM login session","A public IPv4 address","A VPC route table"],"answers":[0],"level":0,"why":["A snapshot captures the contents of an EBS volume at a particular point in time."]},{"id":42,"prompt":"Which type of EC2 storage is typically ephemeral and is lost when the underlying instance is stopped or terminated?","options":["Amazon S3","Instance store","Amazon EBS","Amazon EFS"],"answers":[1],"level":1,"why":["Instance store is temporary storage on the underlying host. Use durable storage such as EBS for data that needs to survive a stop."]},{"id":44,"prompt":"Which action allows a new EBS volume to be made from an existing snapshot?","options":["Create volume from snapshot","Create an IAM group","Allocate an Elastic IP","Enable S3 website hosting"],"answers":[0],"level":1,"why":["Creating a volume from a snapshot restores the saved data into a new EBS volume."]},{"id":45,"prompt":"In which scope must an EBS volume and an EC2 instance normally reside for the volume to be attached?","options":["Different AWS Regions","Different AWS accounts","The same Availability Zone","Different continents"],"answers":[2],"level":2,"why":["EBS volumes are tied to one Availability Zone. Restore a snapshot into the target zone if you need the data on an instance in another zone."]},{"id":46,"prompt":"What is the main purpose of formatting and mounting a new Linux EBS data volume?","options":["Give the instance a public IP","Open TCP port 443","Create an AMI automatically","Make its filesystem accessible at a directory"],"answers":[3],"level":2,"why":["Formatting prepares a filesystem on a blank volume, and mounting makes that filesystem available at a Linux directory."]}]},{"id":"security","name":"Security groups and ports","description":"Firewall rules, traffic sources, and stateful tracking","questions":[{"id":50,"prompt":"Are EC2 security groups stateful or stateless?","options":["Physical firewalls only","Read-only","Stateless","Stateful"],"answers":[3],"level":0,"why":["A stateful security group tracks permitted connections and recognizes their return traffic."]},{"id":52,"prompt":"What type of rules can be added to a security group?","options":["Explicit deny rules only","Billing rules only","Both allow and explicit deny rules","Allow rules"],"answers":[3],"level":0,"why":["Security groups specify permitted traffic with allow rules. Traffic without an applicable permission is blocked."]},{"id":55,"prompt":"What does 0.0.0.0/0 mean when used as an IPv4 source in a security group rule?","options":["Only AWS-owned addresses","Only the instance's private IP","Only one IPv4 address","All IPv4 addresses"],"answers":[3],"level":0,"why":["The /0 leaves no bits fixed, so the range covers every IPv4 address."]},{"id":60,"prompt":"Which port is normally opened to permit HTTPS traffic to an EC2 web server?","options":["TCP 21","TCP 22","TCP 3389","TCP 443"],"answers":[3],"level":0,"why":["HTTPS normally uses TCP port 443. A web server must also be configured to serve HTTPS on that port."]},{"id":49,"prompt":"At what level are EC2 security groups associated with network traffic?","options":["AWS Regions only","Network interfaces","IAM password policies","S3 objects"],"answers":[1],"level":1,"why":["A security group is associated with a network interface and controls traffic reaching or leaving that interface."]},{"id":51,"prompt":"What happens to response traffic for a connection allowed by a security group?","options":["It is blocked unless S3 is enabled","It must always match a separate inbound rule","Response traffic is automatically allowed by stateful tracking","It is sent to a different Region"],"answers":[2],"level":1,"why":["If one direction of a connection is allowed, response packets can return automatically because the security group tracks that connection."]},{"id":53,"prompt":"Which inbound rule is appropriate for making an HTTP website publicly accessible?","options":["TCP 3389 from 0.0.0.0/0","TCP 80 from 0.0.0.0/0","TCP 22 from 0.0.0.0/0","UDP 53 from a private address only"],"answers":[1],"level":1,"why":["Port 80 is the default for HTTP, and 0.0.0.0/0 includes all IPv4 source addresses."]},{"id":54,"prompt":"Which source is usually safest for an SSH inbound rule used by one administrator?","options":["The administrator's known public IP address /32","Every IP address in the world","All IPv6 addresses by default","0.0.0.0/0"],"answers":[0],"level":2,"why":["A /32 matches one IPv4 address. Using the administrator's known public IP limits who can try to connect via SSH."]},{"id":59,"prompt":"Can a security group rule use another security group as its source?","options":["Yes, but only for S3 buckets","No, only IP addresses are permitted","No, only IAM usernames are permitted","Yes, where supported within the relevant network relationships"],"answers":[3],"level":2,"why":["Where the network relationship supports it, a rule can allow traffic from interfaces associated with a referenced security group."]}]},{"id":"ec2-web","name":"Website hosting on EC2","description":"Apache, HTTP, DNS, and connectivity checks","questions":[{"id":61,"prompt":"Which software can serve a simple HTTP website from a Linux EC2 instance?","options":["IAM Access Analyzer","EBS snapshot","AWS CLI alone","Apache HTTP Server"],"answers":[3],"level":0,"why":["Apache HTTP Server listens for incoming HTTP requests and serves website files from the Linux instance."]},{"id":62,"prompt":"What does a web server do when it receives a valid HTTP request for a page?","options":["Creates a new VPC","Changes the EC2 instance type","Returns an HTTP response containing the requested content","Rotates an IAM key"],"answers":[2],"level":0,"why":["A successful HTTP response can include the requested file in its response body."]},{"id":63,"prompt":"Which address can be entered in a browser to test a publicly reachable EC2 HTTP server?","options":["The instance's public IPv4 address","Its AMI ID alone","Its instance ID alone","Its private key filename"],"answers":[0],"level":0,"why":["A browser can send a request directly to the server's public IPv4 address if its HTTP service and network path are accessible."]},{"id":67,"prompt":"What is the role of an index.html file in a basic website?","options":["Provide a default HTML page when the directory is requested","Store an SSH private key","Configure a subnet CIDR","Allocate an Elastic IP"],"answers":[0],"level":0,"why":["An index document is the file a browser typically receives when it requests a directory without naming a specific page."]},{"id":68,"prompt":"Which protocol protects browser-to-web-server traffic using TLS?","options":["ICMP","HTTP without TLS","HTTPS","FTP"],"answers":[2],"level":0,"why":["HTTPS wraps HTTP communication in TLS to encrypt traffic between the browser and the server."]},{"id":71,"prompt":"What is one basic function of a domain name for an EC2-hosted website?","options":["Store all website files inside DNS","Replace the operating system","Increase the EC2 disk size","Provide a human-readable name that resolves to the server's address"],"answers":[3],"level":0,"why":["DNS maps a human-readable hostname to a server address, so visitors can use a name instead of an IP address."]},{"id":72,"prompt":"Which basic file format defines the structure of a static webpage served by EC2?","options":["CSV only","AMI","HTML","PEM"],"answers":[2],"level":0,"why":["HTML describes the structure and content of a web page. CSS can style the HTML."]},{"id":66,"prompt":"Which directory is a common default document root for Apache on Amazon Linux?","options":["/var/www/html","/etc/ssh/keys","/var/log/cloudtrail","/home/ec2-user/.aws"],"answers":[0],"level":1,"why":["/var/www/html is a common Apache document root on Amazon Linux, so files placed there can be served under the default configuration."]},{"id":69,"prompt":"Which command-line utility can request an HTTP page to test a server response?","options":["curl","fdisk","passwd","mount"],"answers":[0],"level":1,"why":["curl sends requests from the command line, which makes it useful for checking whether a server responds and what it returns."]},{"id":70,"prompt":"Why should a web server service be enabled to start on boot?","options":["So the website can return after a server restart","So the instance changes its Region","So the security group becomes stateless","So S3 versioning starts automatically"],"answers":[0],"level":1,"why":["Enabling the service at boot lets the operating system start it automatically after a reboot."]},{"id":64,"prompt":"A website works locally on the instance but not from the internet. What should be checked first?","options":["The web server listener, security group, and network route","The AWS billing currency","The IAM password length","The S3 storage class"],"answers":[0],"level":2,"why":["A server can respond locally yet fail externally if it only listens on localhost, its firewall rules block the port, or it lacks a valid route."]},{"id":65,"prompt":"Which Linux command can help check whether an Apache service is running on a systemd-based instance?","options":["systemctl status httpd","mkdir website-bucket","aws s3 ls","chmod +x key.pem"],"answers":[0],"level":2,"why":["On a systemd-based server where Apache is named httpd, this command reports the service state and recent messages."]}]},{"id":"s3","name":"S3 objects and permissions","description":"Buckets, keys, metadata, and access controls","questions":[{"id":73,"prompt":"What is the basic storage unit inside an Amazon S3 bucket?","options":["Object","Subnet","Security group","EC2 instance"],"answers":[0],"level":0,"why":["An object consists of stored data and its associated metadata. S3 stores objects inside buckets."]},{"id":74,"prompt":"What identifies an S3 object within a bucket?","options":["Elastic IP allocation ID","EC2 instance ID","Availability Zone ID","Object key"],"answers":[3],"level":0,"why":["The object key is the full name used to identify and request that object within its bucket."]},{"id":76,"prompt":"Which S3 operation adds a new local file to a bucket?","options":["Terminate","Attach volume","Reboot","Upload"],"answers":[3],"level":0,"why":["Uploading sends a file to S3 so it is stored in the bucket as an object."]},{"id":77,"prompt":"What is S3 object metadata?","options":["Information describing an object, such as content type","A VPC route table","A Linux login account","An EC2 security group"],"answers":[0],"level":0,"why":["Object metadata records information about an object, for example its content type."]},{"id":75,"prompt":"Which combination identifies an object in an S3 bucket?","options":["Instance type and subnet","Bucket name and object key","AMI and security group","IAM user and Region"],"answers":[1],"level":1,"why":["The bucket identifies the container, and the key identifies the object inside it."]},{"id":79,"prompt":"What does enabling S3 Block Public Access help prevent?","options":["Storage of HTML files","All authorized private access","Creation of any bucket","Unintended public exposure through supported public access settings"],"answers":[3],"level":1,"why":["S3 Block Public Access can override supported public grants, helping prevent accidental exposure."]},{"id":80,"prompt":"Which AWS mechanism can grant permissions to objects in an S3 bucket?","options":["Subnet route table","EBS snapshot","EC2 key pair","Bucket policy"],"answers":[3],"level":1,"why":["A bucket policy specifies permissions for requests to the bucket or objects covered by its resource rules."]},{"id":83,"prompt":"What does an S3 object prefix help organize?","options":["AWS Regions","VPC security group IDs","EC2 vCPU allocations","Object keys that share a common beginning"],"answers":[3],"level":1,"why":["A prefix is the start of an object key. Keys that share a prefix can be grouped and listed together."]},{"id":78,"prompt":"Why is the Content-Type metadata important for an HTML file stored in S3?","options":["It changes the bucket's Region","It assigns an EC2 private IP","It helps clients interpret the file as HTML","It disables object encryption"],"answers":[2],"level":2,"why":["A Content-Type of text/html tells the browser to interpret the response as an HTML page."]},{"id":81,"prompt":"Which permission is needed to read the contents of a specific S3 object through an IAM or bucket policy?","options":["s3:GetObject","ec2:StartInstances","iam:CreateUser","s3:DeleteBucket"],"answers":[0],"level":2,"why":["s3:GetObject is the action for reading an object's contents. Listing bucket keys is a different permission."]},{"id":82,"prompt":"Which permission allows a principal to upload an object into a bucket?","options":["ec2:RunInstances","s3:PutObject","s3:GetBucketLocation only","s3:ListAllMyBuckets"],"answers":[1],"level":2,"why":["s3:PutObject is the action for writing or uploading an object to S3."]},{"id":84,"prompt":"Why should an S3 bucket name be chosen carefully?","options":["A bucket name cannot contain lowercase letters","Every bucket must match an IAM username","Bucket names must meet naming rules and be unique within the relevant S3 namespace","Bucket names determine EC2 CPU speed"],"answers":[2],"level":2,"why":["S3 enforces bucket naming rules and requires the name to be unique within the namespace used by the bucket."]}]},{"id":"s3-classes","name":"S3 storage classes and lifecycle","description":"Access frequency, archival, and automatic transitions","questions":[{"id":88,"prompt":"Which S3 storage class is intended for long-term archival data that is rarely retrieved?","options":["S3 Express One Zone","S3 Standard","S3 Glacier Deep Archive","S3 Standard-IA"],"answers":[2],"level":0,"why":["Glacier Deep Archive is intended for data kept for a long time with very infrequent restores."]},{"id":90,"prompt":"A file is needed frequently by a website. Which is a sensible default storage class?","options":["S3 Glacier Flexible Retrieval","S3 Glacier Deep Archive","S3 One Zone-IA","S3 Standard"],"answers":[3],"level":0,"why":["S3 Standard is designed for frequently accessed objects, such as files regularly requested by a website."]},{"id":91,"prompt":"Which factor should be considered when selecting an S3 storage class?","options":["IAM username length","EC2 key pair filename","SSH port number","Expected access frequency and retrieval needs"],"answers":[3],"level":0,"why":["Consider how often you need to read the data, how quickly you need it back, and what retrieval costs are acceptable."]},{"id":85,"prompt":"Which S3 storage class is designed for infrequently accessed data that still needs millisecond access?","options":["S3 Glacier Flexible Retrieval","S3 Express One Zone only","S3 Glacier Deep Archive","S3 Standard-IA"],"answers":[3],"level":1,"why":["S3 Standard-IA serves infrequently accessed data that must still be retrievable with millisecond access times."]},{"id":89,"prompt":"Which S3 feature can transition objects to a different storage class based on rules?","options":["Elastic IP association","Security group","Lifecycle configuration","EC2 user data"],"answers":[2],"level":1,"why":["S3 Lifecycle rules can transition objects to another storage class based on criteria such as object age."]},{"id":86,"prompt":"Which S3 storage class stores data in a single Availability Zone and is intended for infrequent access?","options":["S3 Standard-IA","S3 Glacier Deep Archive","S3 One Zone-IA","S3 Standard"],"answers":[2],"level":2,"why":["One Zone-IA keeps infrequently accessed data in one Availability Zone. Standard-IA stores data across multiple zones."]},{"id":87,"prompt":"Which S3 storage class can automatically move objects between access tiers based on changing access patterns?","options":["S3 Intelligent-Tiering","S3 One Zone-IA only","S3 Glacier Deep Archive only","S3 Standard only"],"answers":[0],"level":2,"why":["Intelligent-Tiering can move objects between access tiers based on how often they are accessed."]}]},{"id":"s3-web","name":"Static website hosting on S3","description":"Website endpoints, index files, HTTPS, and CloudFront","questions":[{"id":92,"prompt":"Which S3 bucket feature is configured to serve static website content from a website endpoint?","options":["VPC Flow Logs","Static website hosting","EBS encryption","EC2 instance metadata"],"answers":[1],"level":0,"why":["Static website hosting configures an S3 website endpoint and lets you specify an index document."]},{"id":93,"prompt":"Which file is typically configured as the index document for an S3 static website?","options":["index.html","instance.json","volume.img","private.pem"],"answers":[0],"level":0,"why":["index.html is the usual default page configured as the site's index document."]},{"id":94,"prompt":"What type of content can S3 static website hosting directly serve?","options":["A server-side PHP application runtime","A continuously running Python web server","HTML, CSS, JavaScript, and images","An EC2 operating system"],"answers":[2],"level":0,"why":["S3 serves stored static assets. Scripts such as JavaScript can run in the browser, while S3 serves the file as stored."]},{"id":95,"prompt":"What is the purpose of an S3 website error document?","options":["Provide EC2 SSH credentials","Display a custom page when certain website errors occur","Create a new S3 Region","Assign an EBS volume"],"answers":[1],"level":1,"why":["The error document supplies a custom page for applicable website errors such as a missing resource."]},{"id":96,"prompt":"Which S3 endpoint type is used for native static website hosting?","options":["IAM sign-in endpoint","S3 website endpoint","EBS snapshot endpoint","EC2 instance metadata endpoint"],"answers":[1],"level":1,"why":["S3's website endpoint handles website-specific behavior, such as serving the configured index document."]},{"id":97,"prompt":"Which protocol is supported directly by S3 static website endpoints?","options":["HTTP","SSH","HTTPS only","RDP"],"answers":[0],"level":1,"why":["The S3 website endpoint supports HTTP directly. CloudFront can provide HTTPS to viewers."],"reference":"https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html"},{"id":100,"prompt":"What happens when an S3-hosted static website refers to a CSS file that was never uploaded?","options":["The browser cannot load that stylesheet","S3 automatically creates the stylesheet","An EC2 instance is launched","The bucket is deleted"],"answers":[0],"level":1,"why":["The browser requests the CSS file separately. If the object was never uploaded, the page can load with its styling missing."]},{"id":98,"prompt":"What AWS service is commonly placed in front of a private S3 bucket to provide HTTPS delivery of a static website?","options":["Amazon EC2 Auto Scaling","Amazon CloudFront","AWS CloudShell","Amazon EBS"],"answers":[1],"level":2,"why":["CloudFront can deliver content to viewers over HTTPS and use a private S3 bucket as its origin. With Origin Access Control, use the regular S3 bucket endpoint."],"reference":"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"},{"id":99,"prompt":"Why does enabling S3 static website hosting alone not make every object publicly readable?","options":["All S3 objects are public by default","Object access permissions and public access controls are separate","The bucket must contain an AMI","Website hosting creates an EC2 security group"],"answers":[1],"level":2,"why":["The website setting defines website behavior, while policies and Block Public Access separately determine which objects visitors can read."]}]}];
+const total = topics.reduce((count, topic) => count + topic.questions.length, 0);
+const letters = "ABCDE";
+const levels = ["Easy", "Medium", "Hard"];
+const storageKey = "aws-cloud-foundations-100-v1";
+const questionIndex = new Map(topics.flatMap(topic => topic.questions.map(question => [question.id, question])));
+const el = id => document.getElementById(id);
+const make = (tag, className, content) => {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (content !== undefined) item.textContent = content;
+  return item;
+};
+
+let topicIndex = 0;
+let positions = Array(topics.length).fill(0);
+let attempts = new Map();
+let selected = new Set();
+
+const currentTopic = () => topics[topicIndex];
+const currentPosition = () => positions[topicIndex];
+const currentQuestion = () => currentTopic().questions[currentPosition()];
+const optionLabel = (question, choice) => letters[choice] + ". " + question.options[choice];
+const isCorrect = (question, choices) => choices.length === question.answers.length
+  && question.answers.every(choice => choices.includes(choice));
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({topicIndex, positions, attempts: [...attempts]}));
+  } catch {
+    // Practice can continue if this browser does not allow local storage.
+  }
+}
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved) return;
+    if (Number.isInteger(saved.topicIndex) && saved.topicIndex >= 0 && saved.topicIndex < topics.length) {
+      topicIndex = saved.topicIndex;
+    }
+    if (Array.isArray(saved.positions)) {
+      positions = topics.map((topic, index) => {
+        const position = saved.positions[index];
+        return Number.isInteger(position) && position >= 0 && position < topic.questions.length ? position : 0;
+      });
+    }
+    if (Array.isArray(saved.attempts)) {
+      for (const entry of saved.attempts) {
+        if (!Array.isArray(entry)) continue;
+        const [id, choices] = entry;
+        const question = questionIndex.get(id);
+        if (question && Array.isArray(choices) && choices.length === question.answers.length
+          && new Set(choices).size === choices.length
+          && choices.every(choice => Number.isInteger(choice) && choice >= 0 && choice < question.options.length)) {
+          attempts.set(id, choices);
+        }
+      }
+    }
+  } catch {
+    // An unreadable save can be ignored.
+  }
+}
+
+function renderProgress() {
+  let correct = 0;
+  let topicAnswered = 0;
+  let topicCorrect = 0;
+  const topic = currentTopic();
+  for (const [id, attempt] of attempts) {
+    if (isCorrect(questionIndex.get(id), attempt)) correct++;
+  }
+  for (const question of topic.questions) {
+    const attempt = attempts.get(question.id);
+    if (!attempt) continue;
+    topicAnswered++;
+    if (isCorrect(question, attempt)) topicCorrect++;
+  }
+  el("overall-answered").textContent = attempts.size + " / " + total;
+  el("overall-correct").textContent = correct;
+  el("overall-wrong").textContent = attempts.size - correct;
+  el("topic-progress").textContent = topicAnswered + " / " + topic.questions.length + " answered · " + topicCorrect + " correct";
+  el("progress").max = topic.questions.length;
+  el("progress").value = topicAnswered;
+}
+
+function renderPalette() {
+  const groupNodes = levels.map((level, levelIndex) => {
+    const group = make("div", "nav-tier");
+    group.append(make("div", "level level-" + levelIndex, level));
+    const list = make("div", "palette");
+    currentTopic().questions.forEach((question, position) => {
+      if (question.level !== levelIndex) return;
+      const attempt = attempts.get(question.id);
+      const status = attempt ? (isCorrect(question, attempt) ? "correct" : "incorrect") : "unanswered";
+      const button = make("button", "number " + status, position + 1);
+      button.type = "button";
+      button.setAttribute("aria-label", "Question " + (position + 1) + ", " + level + ", " + status);
+      if (position === currentPosition()) button.setAttribute("aria-current", "step");
+      button.addEventListener("click", () => navigate(topicIndex, position));
+      list.append(button);
+    });
+    group.append(list);
+    return group;
+  });
+  el("palette").replaceChildren(...groupNodes);
+}
+
+function renderOptions(question, attempt) {
+  const multiple = question.answers.length > 1;
+  const buttons = question.options.map((option, index) => {
+    const button = make("button", "option");
+    button.type = "button";
+    button.append(make("span", "letter", letters[index]), make("span", "copy", option));
+    if (attempt) {
+      button.disabled = true;
+      if (question.answers.includes(index)) {
+        button.classList.add("correct");
+        button.append(make("span", "mark", attempt.includes(index) ? "Your answer ✓" : "Correct option ✓"));
+      } else if (attempt.includes(index)) {
+        button.classList.add("incorrect");
+        button.append(make("span", "mark", "Your answer ✕"));
+      }
+    } else {
+      if (multiple) button.setAttribute("aria-pressed", String(selected.has(index)));
+      button.classList.toggle("chosen", selected.has(index));
+      button.addEventListener("click", () => selectOption(index));
+    }
+    return button;
+  });
+  el("options").replaceChildren(...buttons);
+  el("check").hidden = !multiple || !!attempt;
+  el("check").disabled = selected.size !== question.answers.length;
+}
+
+function bulletList(lines) {
+  const list = make("ul");
+  list.append(...lines.map(line => make("li", "", line)));
+  return list;
+}
+
+function renderFeedback(question, attempt) {
+  const box = el("feedback");
+  box.hidden = !attempt;
+  if (!attempt) {
+    box.replaceChildren();
+    return;
+  }
+  const correct = isCorrect(question, attempt);
+  box.classList.toggle("wrong", !correct);
+  const title = make("h3", "", correct ? "Correct" : "Incorrect");
+  title.id = "feedback-title";
+  title.tabIndex = -1;
+  const key = make("p");
+  key.append(make("strong", "", question.answers.length > 1 ? "Correct answers: " : "Correct answer: "),
+    document.createTextNode(question.answers.map(choice => optionLabel(question, choice)).join(" · ")));
+  box.replaceChildren(title, key, bulletList(question.why));
+  if (question.reference) {
+    const reference = make("a", "", "AWS documentation");
+    reference.href = question.reference;
+    reference.target = "_blank";
+    reference.rel = "noopener";
+    const note = make("p", "update");
+    note.append(reference);
+    box.append(note);
+  }
+}
+
+function render() {
+  const topic = currentTopic();
+  const question = currentQuestion();
+  const attempt = attempts.get(question.id);
+  el("topic").value = String(topicIndex);
+  el("topic-description").textContent = topic.description;
+  el("level").textContent = levels[question.level];
+  el("level").className = "level level-" + question.level;
+  el("position").textContent = (currentPosition() + 1) + " of " + topic.questions.length;
+  el("source-number").textContent = "PDF Q" + question.id;
+  el("prompt").textContent = question.prompt;
+  el("instruction").textContent = attempt ? "Answer checked" : question.answers.length > 1
+    ? "Select " + question.answers.length + " options, then check your answer."
+    : "Select one answer for instant feedback.";
+  el("previous").disabled = currentPosition() === 0;
+  const finalInTopic = currentPosition() === topic.questions.length - 1;
+  el("next").textContent = finalInTopic && topicIndex < topics.length - 1 ? "Next concept" : "Next question";
+  el("next").disabled = finalInTopic && topicIndex === topics.length - 1;
+  renderOptions(question, attempt);
+  renderFeedback(question, attempt);
+  renderProgress();
+  renderPalette();
+}
+
+function navigate(nextTopic, nextPosition) {
+  const target = topics[nextTopic];
+  if (!target || nextPosition < 0 || nextPosition >= target.questions.length) return;
+  topicIndex = nextTopic;
+  positions[topicIndex] = nextPosition;
+  selected = new Set();
+  save();
+  render();
+  el("prompt").focus();
+}
+
+function checkAnswer() {
+  const question = currentQuestion();
+  if (attempts.has(question.id) || selected.size !== question.answers.length) return;
+  attempts.set(question.id, [...selected].sort((a, b) => a - b));
+  selected = new Set();
+  save();
+  render();
+  el("feedback-title").focus();
+}
+
+function selectOption(index) {
+  const question = currentQuestion();
+  if (attempts.has(question.id)) return;
+  if (question.answers.length === 1) {
+    selected = new Set([index]);
+    checkAnswer();
+    return;
+  }
+  if (selected.has(index)) {
+    selected.delete(index);
+  } else if (selected.size < question.answers.length) {
+    selected.add(index);
+  } else {
+    el("instruction").textContent = "Deselect one option to change your selection.";
+    return;
+  }
+  const button = el("options").children[index];
+  button.setAttribute("aria-pressed", String(selected.has(index)));
+  button.classList.toggle("chosen", selected.has(index));
+  el("instruction").textContent = selected.size + " of " + question.answers.length + " selected.";
+  el("check").disabled = selected.size !== question.answers.length;
+}
+
+for (const [index, topic] of topics.entries()) {
+  const option = make("option", "", topic.name + " (" + topic.questions.length + ")");
+  option.value = String(index);
+  el("topic").append(option);
+}
+el("topic").addEventListener("change", event => {
+  const nextTopic = Number(event.target.value);
+  navigate(nextTopic, positions[nextTopic]);
+});
+el("previous").addEventListener("click", () => navigate(topicIndex, currentPosition() - 1));
+el("next").addEventListener("click", () => {
+  if (currentPosition() < currentTopic().questions.length - 1) navigate(topicIndex, currentPosition() + 1);
+  else if (topicIndex < topics.length - 1) navigate(topicIndex + 1, positions[topicIndex + 1]);
+});
+el("check").addEventListener("click", checkAnswer);
+el("reset").addEventListener("click", () => {
+  if (!attempts.size || !window.confirm("Erase all saved answers and restart from the first concept?")) return;
+  attempts.clear();
+  positions.fill(0);
+  navigate(0, 0);
+});
+restore();
+render();
+</script>
+</body>
+</html>

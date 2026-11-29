@@ -1,4 +1,4 @@
-/* Basic Reset & Smooth Scroll */
+
 html {
     scroll-behavior: smooth;
 }
@@ -16,7 +16,7 @@ body {
     line-height: 1.6;
 }
 
-/* Header */
+
 header {
     background-color: #ffffff;
     padding: 15px 40px;
@@ -35,7 +35,7 @@ header {
     font-size: 0.8em;
 }
 
-/* Navigation Links */
+
 nav a {
     margin-left: 20px;
     text-decoration: none;
@@ -47,14 +47,14 @@ nav a:hover {
     color: #1d4ed8;
 }
 
-/* Container */
+
 .main-content {
     max-width: 1000px;
     margin: 20px auto;
     padding: 0 15px;
 }
 
-/* Feature Cards */
+
 .features {
     display: flex;
     gap: 20px;
@@ -91,7 +91,7 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* Sections */
+
 .about-section {
     background-color: #ffffff;
     border: 1px solid #ddd;
@@ -110,7 +110,7 @@ nav a:hover {
     margin-bottom: 10px;
 }
 
-/* Stats */
+
 .stats-section {
     display: flex;
     gap: 20px;
@@ -136,14 +136,14 @@ nav a:hover {
     color: #555;
 }
 
-/* Target Detail Sections for "Know More" */
+
 .detail-section {
     background-color: #ffffff;
     border-left: 4px solid #1d4ed8;
     border-radius: 4px;
     padding: 20px;
     margin-bottom: 20px;
-    scroll-margin-top: 20px; /* Aligns target section smoothly when clicked */
+    scroll-margin-top: 20px; 
 }
 
 .detail-section h2 {
@@ -152,7 +152,7 @@ nav a:hover {
     font-size: 1.2rem;
 }
 
-/* Footer */
+
 footer {
     text-align: center;
     padding: 20px;

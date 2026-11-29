@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; background: white; color: #111827; transition: 0.2s; }
+.container { width: min(700px, 92%); margin: 40px auto; }
+.card { padding: 25px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 12px; }
+button { padding: 10px 14px; }
+#clock { font-size: 40px; font-weight: bold; text-align: center; }
+
+body.dark-mode { background: #111827; color: white; }
+body.dark-mode .card { background: #1f2937; border-color: #4b5563; }
