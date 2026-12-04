@@ -1,0 +1,75 @@
+body {
+  background: black;
+  color: white;
+  font-family: Arial;
+  margin: 0;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+.logo {
+  color: red;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.red-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+}
+
+input {
+  padding: 6px;
+}
+
+.banner {
+  text-align: center;
+  padding: 50px 10px;
+  background: #220000;
+}
+
+.box {
+  padding: 20px;
+}
+
+
+.flex {
+  display: flex;
+  gap: 10px;
+}
+
+.card {
+  background: #330000;
+  padding: 15px;
+  width: 200px;
+  height: 150px;
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.cell {
+  background: #111133;
+  padding: 15px;
+}
+
+
+.big {
+  grid-column: span 2;
+}
+
+.faq {
+  background: #222222;
+  padding: 12px;
+  margin-bottom: 6px;
+}
